@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EV Adoption & Charging Infrastructure Clusters in Virginia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f6fa;
+      color: #222;
+      line-height: 1.5;
+    }
+    header {
+      background: #1f3c88;
+      color: white;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: #1f3c88;
+    }
+    .two-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .cluster-card {
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid #e3e7f0;
+      font-size: 0.9rem;
+    }
+    .cluster-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .tag-core   { background: #1f3c88; }
+    .tag-high   { background: #287bde; }
+    .tag-mid    { background: #f39c12; }
+    .tag-low    { background: #7f8c8d; }
+    .small {
+      font-size: 0.82rem;
+      color: #555;
+    }
+    iframe {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: #f0f2f5;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      margin: 16px 0 24px;
+    }
+  </style>
+</head>
+<body>
+    <header>
+      <h1>EV Adoption & Charging Infrastructure in Virginia</h1>
+      <p>Which communities are leading, which are lagging, and where chargers are most needed</p>
+    </header>
+  
+  <main>
+
+        <!-- Showcase Header -->
+        <section>
+            <h2>Showcase Overview</h2>
+      
+            <p class="small">
+              <strong>Title:</strong> EV Adoption & Charging Infrastructure Clusters in Virginia  
+              <br>
+              <strong>Author:</strong> Emily Zhao  
+            </p>
+      
+            <h3 style="color:#1f3c88; margin-top:18px;">Project Overview</h3>
+            <p class="small">
+              This infographic analyzes how electric vehicle (EV) adoption and public charging access vary
+              across Virginia’s 133 counties and independent cities. Using K-means clustering and
+              regression analysis, the infographic highlights regional disparities, identifies areas where
+              charging infrastructure is under strain, and outlines strategic opportunities for 
+              evidence-based planning. The goal is to help policymakers and the general public understand
+              where EV access is strong, where gaps persist, and what types of interventions can support
+              a more equitable transition to electric mobility.
+            </p>
+      
+            <h3 style="color:#1f3c88; margin-top:18px;">How to Use This Infographic</h3>
+            <ul class="small">
+              <li>
+                <strong>Scroll</strong> through the sections to explore statewide EV trends, cluster profiles,
+                infrastructure stress points, and policy takeaways.
+              </li>
+              <li>
+                <strong>Interact with the maps:</strong>  
+                - On the <em>Cluster Map</em>, hover over a county to see its EV registrations, charging 
+                station count, EVs per station, and cluster label.  
+                - On the <em>PCA Plot</em>, hover over points to see how counties differ in their underlying
+                characteristics.
+              </li>
+              <li>
+                Charts and visuals are arranged in the order needed to build understanding — from broad
+                statewide patterns to cluster interpretation to regression-based policy insights.
+              </li>
+              <li>
+                No prior knowledge of machine learning or EV policy is required. Each section includes a
+                short explanation about how to interpret the visual.
+              </li>
+            </ul>
+          </section>
+      
+    <section>
+        <h2>0. What This Infographic Shows</h2>
+        <p class="small">
+          This infographic gives a <strong>big-picture view of electric vehicle (EV) adoption and public
+          charging access across Virginia’s 133 counties and independent cities</strong>. It combines:
+        </p>
+        <ul class="small">
+          <li>
+            <strong>EV data</strong> (how many EVs are registered in each county),
+            <strong>charging data</strong> (how many public charging stations are available),
+            and <strong>demographic data</strong> (such as income).
+          </li>
+          <li>
+            A simple machine-learning method called <strong>K-means clustering</strong>, which groups
+            counties that “look similar” in terms of EV demand and charging access.
+          </li>
+          <li>
+            A regression model that estimates how strongly <strong>charging infrastructure</strong> and
+            <strong>income</strong> are associated with EV adoption.
+          </li>
+        </ul>
+        <p class="small">
+          The goal is to help policymakers, planners, and residents see where EV adoption is growing,
+          where public chargers are under strain, and which communities may need targeted support.
+        </p>
+    </section>
+  
+    <section>
+        <h2>1. Virginia at a Glance (2025)</h2>
+        <div class="two-cols">
+          <div class="cluster-card">
+            <strong>Total EVs:</strong> About <strong>130,000 registered EVs</strong> across 133 counties and cities.
+          </div>
+          <div class="cluster-card">
+            <strong>Public Charging Stations:</strong> Around <strong>1,850–2,000 public charging sites</strong> statewide
+            (AFDC, 2025).
+          </div>
+          <div class="cluster-card">
+            <strong>“Typical” County:</strong> Median of <strong>431 EVs</strong> and <strong>6 stations</strong>
+            (about <strong>125 EVs per station</strong>).
+          </div>
+          <div class="cluster-card">
+            <strong>Access Gaps:</strong> <strong>30+ counties</strong> have <strong>no public charging sites</strong> at all,
+            meaning residents rely on home charging or long trips to find a plug.
+          </div>
+        </div>
+    </section>
+  
+    <section>
+        <h2>2. How EVs and Chargers Line Up Across Counties</h2>
+        <p class="small">
+          Each dot in the chart below represents one Virginia county or independent city. The horizontal
+          axis shows the number of public charging stations; the vertical axis shows the number of
+          registered EVs. Bubble size also reflects total EVs, and color indicates how many
+          <strong>EVs per station</strong> each county has.
+        </p>
+        <p class="small">
+          Counties in the upper-right have both many EVs and many chargers. Counties high up but far to
+          the left have <strong>lots of EVs but relatively few chargers</strong>, meaning each public
+          station serves many vehicles and may be under pressure.
+        </p>
+        <img src="Figure1_EV_vs_Stations.png"
+             alt="Scatter plot of EVs versus charging stations by county"
+             style="width:100%; border-radius:10px;" />
+      </section>
+      
+    <section>
+        <h2>3. Where Counties Fall into Four EV Infrastructure Clusters</h2>
+        <p class="small">
+          To make patterns easier to see, counties are grouped into four clusters using K-means:
+          counties in the same color have <strong>similar combinations of EV adoption and charging access</strong>.
+        </p>
+        <p class="small">
+          On the interactive map, hover over a county to see its name, number of EVs, number of public
+          stations, EVs per station, and cluster label.
+        </p>
+        <iframe src="interactive_ev_clusters.html" height="520">
+          Your browser does not support iframes.
+        </iframe>
+        <p class="small">
+          This map highlights how high-EV, well-served clusters are concentrated in urban and suburban
+          regions, while many rural counties remain in low-EV, low-access clusters.
+        </p>
+    </section>
+  
+
+    <section>
+        <h2>4. Meet the Four Cluster Types</h2>
+        <p class="small">
+          Each cluster below summarizes a different EV infrastructure “profile,” based on median EV counts,
+          station counts, and EVs per station. These descriptions translate the numbers into plain language.
+        </p>
+        <div class="two-cols">
+  
+          <div class="cluster-card">
+            <span class="cluster-tag tag-core">Cluster 3 – High EV / High Infrastructure</span>
+            <p>
+              <strong>Who:</strong> Urban and affluent suburban cores.<br />
+              <strong>Typical profile:</strong> Around <strong>14,500 EVs</strong> and
+              <strong>80 public stations</strong>, yet still about <strong>200 EVs per charger</strong>.
+              Chargers are heavily used even in these “well-served” places.
+            </p>
+            <p class="small">
+              <strong>Planning takeaway:</strong> Focus on <strong>fast-charging hubs, grid upgrades,
+              and managing peak demand</strong> rather than simply adding more slow chargers.
+            </p>
+          </div>
+  
+          <div class="cluster-card">
+            <span class="cluster-tag tag-high">Cluster 1 – High EV / Moderate Infrastructure</span>
+            <p>
+              <strong>Who:</strong> Growing suburban and small-metro EV markets.<br />
+              <strong>Typical profile:</strong> Around <strong>1,800 EVs</strong> and
+              <strong>12 stations</strong> (about <strong>156 EVs per station</strong>).
+              Adoption is strong, but chargers are not keeping up.
+            </p>
+            <p class="small">
+              <strong>Planning takeaway:</strong> These are prime candidates for
+              <strong>corridor chargers and commuter-focused sites</strong> near park-and-ride lots,
+              shopping centers, and job hubs.
+            </p>
+          </div>
+  
+          <div class="cluster-card">
+            <span class="cluster-tag tag-mid">Cluster 0 – Moderate EV / Infrastructure Shortage</span>
+            <p>
+              <strong>Who:</strong> Counties with modest but growing EV markets.<br />
+              <strong>Typical profile:</strong> Roughly <strong>260 EVs</strong> and
+              <strong>3 stations</strong>, or about <strong>80 EVs per charger</strong>.
+            </p>
+            <p class="small">
+              <strong>Planning takeaway:</strong> A small number of well-placed public chargers
+              could dramatically improve access, making these locations
+              <strong>high-return targets for new infrastructure</strong>.
+            </p>
+          </div>
+  
+          <div class="cluster-card">
+            <span class="cluster-tag tag-low">Cluster 2 – Low EV / Low Access</span>
+            <p>
+              <strong>Who:</strong> Rural counties and lower-income areas.<br />
+              <strong>Typical profile:</strong> Around <strong>74 EVs</strong> and minimal or no
+              public charging. Long distances and fewer dealers make EVs harder to own.
+            </p>
+            <p class="small">
+              <strong>Planning takeaway:</strong> Here, equity-focused strategies—such as
+              <strong>rural charging pilots, co-location at schools and community centers, and
+              targeted affordability incentives</strong>—are more appropriate than simply waiting
+              for private investment.
+            </p>
+          </div>
+  
+        </div>
+    </section>
+
+    <section>
+        <h2>5. How the Algorithm “Sees” These Counties</h2>
+        <p class="small">
+          The plot below uses a technique called <strong>Principal Components Analysis (PCA)</strong> to
+          compress several variables (EVs, stations, EVs per station, demographics) into two summary
+          dimensions. Each point is a county, colored by its cluster.
+        </p>
+        <p class="small">
+          No need to know the math behind PCA to use this chart. The key idea is:
+          <strong>if points in the same color are grouped together, the clusters are capturing real
+          differences</strong> in how counties look, not just random noise.
+        </p>
+        <iframe src="interactive_pca_clusters.html" height="460">
+          Your browser does not support iframes.
+        </iframe>
+    </section>
+  
+    <section>
+        <h2>6. Where Chargers Are Under the Most Pressure</h2>
+        <p class="small">
+          This bar chart ranks the <strong>top 15 counties by EVs per public charging station</strong>.
+          All of them have more than <strong>100 EVs per charger</strong>, far above common planning
+          benchmarks (for example, 8–12 EVs per public charger).
+        </p>
+        <p class="small">
+          These are the places where drivers are most likely to encounter crowded or hard-to-find chargers,
+          and where <strong>adding new stations could have an immediate impact</strong>.
+        </p>
+        <img src="Figure2_Top15_Counties.png"
+             alt="Top 15 counties by EVs per public charging station"
+             style="width:100%; border-radius:10px;" />
+    </section>
+  
+    <section>
+        <h2>7. What Drives EV Adoption?</h2>
+        <p class="small">
+          A simple regression model asks: <strong>Across counties, how strongly are EV registrations
+          associated with public charging stations and income?</strong> The model uses log–log
+          relationships, so the coefficients can be read as <strong>elasticities</strong>.
+        </p>
+        <ul class="small">
+          <li>
+            The model explains about <strong>75% of the variation</strong> in county EV counts (R² ≈ 0.75).
+          </li>
+          <li>
+            A <strong>10% increase in the number of public charging stations</strong> in a county is
+            associated with about <strong>7% more EVs</strong>, holding income constant.
+          </li>
+          <li>
+            A <strong>10% increase in median household income</strong> is associated with roughly
+            <strong>23% higher EV registrations</strong>, even after accounting for charging access.
+          </li>
+        </ul>
+        <p class="small">
+          The chart below summarizes these elasticities visually. It shows that <strong>both
+          infrastructure and income matter</strong>, but income and affordability are especially
+          important for explaining who can adopt EVs.
+        </p>
+        <img src="elasticity_bar_chart.png"
+             alt="Elasticity of EV adoption with respect to charging stations and income"
+             style="width:60%; max-width:450px; display:block; margin:0 auto; border-radius:10px;" />
+    </section>
+
+    <section>
+        <h2>8. Policy Implications</h2>
+      
+        <p class="small">
+          The clustering and regression analyses together reveal a clear pattern of uneven EV access across
+          Virginia. Some regions—particularly urban and affluent suburbs—are rapidly electrifying and already
+          rely heavily on public charging, while others remain at the early stages of EV adoption. Below are
+          five targeted, evidence-based strategies that state agencies, regional planning bodies, and local
+          governments can use to support a more equitable and reliable transition to electric mobility.
+        </p>
+      
+        <ul class="small">
+      
+          <li>
+            <strong>1. Strengthen public charging in counties where EV access is already strong but infrastructure is strained.</strong><br>
+            Counties in the <em>High EV / Moderate Infrastructure</em> and <em>Moderate EV / Infrastructure Shortage</em> clusters—
+            including parts of Northern Virginia, Richmond suburbs, and rapidly growing commuter corridors—
+            show high adoption paired with insufficient charging capacity. These areas exceed <strong>100 EVs per
+            station</strong>, signaling immediate operational stress. Deploying <strong>DC fast charging along
+            interstates, arterial roads, employment centers, and park-and-ride nodes</strong> would reduce wait times,
+            support continued EV growth, and prevent bottlenecks in the state’s most active EV markets.
+          </li>
+      
+          <li>
+            <strong>2. Combine charging infrastructure investment with affordability interventions in counties where adoption lags despite adequate access.</strong><br>
+            Regression results show that <strong>income is a stronger predictor of EV adoption than charger
+            availability alone</strong>. Many counties with modest or growing infrastructure still see slow EV uptake
+            because households face financial barriers. These areas—often in Southside, Southwest, and the
+            Shenandoah Valley—would benefit from <strong>state rebate programs, low-interest EV financing tools,
+            community-led outreach campaigns, and dealer engagement</strong>. Integrating affordability support with
+            infrastructure investments ensures that chargers are not underutilized and that lower-income communities
+            can participate in the EV transition.
+          </li>
+      
+          <li>
+            <strong>3. Establish a rural charging strategy tailored to low-density travel patterns and limited home charging access.</strong><br>
+            Counties in the <em>Low EV / Low Access</em> cluster—primarily rural—face unique structural barriers:
+            long driving distances, dispersed populations, older housing stock, and limited retail centers. These
+            counties need <strong>anchor-site charging</strong> (schools, libraries, county buildings), <strong>public–private
+            partnerships with utilities and co-ops</strong>, and <strong>pilot deployments through NEVI or state rural
+            electrification funds</strong>. These interventions reduce “range anxiety” and expand EV feasibility beyond
+            dense metros, supporting a more geographically equitable energy transition.
+          </li>
+      
+          <li>
+            <strong>4. Adopt data-driven thresholds to guide state and regional EV investment decisions.</strong><br>
+            The EVs-per-station metric offers a clear, comparable signal of where infrastructure gaps are most acute.
+            Counties above <strong>100–150 EVs per charger</strong>—well beyond typical planning ratios—should be designated
+            as “high-urgency” zones. Institutionalizing this threshold in VDOT, DMME, and MPO planning guidelines
+            would create a <strong>transparent and replicable investment framework</strong>, ensuring that limited funding is
+            allocated to communities with the greatest demonstrated need.
+          </li>
+      
+          <li>
+            <strong>5. Recompute clusters annually to monitor progress and detect emerging disparities.</strong><br>
+            EV adoption is shifting rapidly, especially in fast-growing suburbs and along interstate corridors.
+            Re-running the clustering analysis each year allows state agencies to identify new stress points,
+            verify whether investments are reducing disparities, and adjust deployment strategies in real time.
+            Treating the clusters as a <strong>living diagnostic tool</strong> ensures that policy remains responsive rather
+            than reactive, supporting an adaptive, equity-centered statewide EV strategy.
+          </li>
+      
+        </ul>
+      
+        <p class="small">
+          Together, these actions directly address where EV access is already strong, where infrastructure
+          and affordability gaps persist, and what targeted interventions can help Virginia build a
+          <strong>fair, modern, and reliable EV charging network</strong> for all communities.
+        </p>
+      
+    </section>
+       
+  
+    <section>
+        <h2>9. Methods & Limitations</h2>
+        <ul class="small">
+          <li>
+            Counties are clustered using <strong>K-means</strong> on log-transformed EV counts, station
+            counts, and EVs per station, combined with county-level socioeconomic indicators.
+          </li>
+          <li>
+            <strong>PCA</strong> is used only to help visualize how counties group in feature space;
+            it does not change the cluster assignments.
+          </li>
+          <li>
+            All public chargers are treated as equal; differences in charger speed, reliability, and
+            private home charging are not captured.
+          </li>
+          <li>
+            County-level averages may hide within-county inequalities (for example, chargers clustered
+            in one town while other towns have none).
+          </li>
+          <li>
+            Regression results are <strong>associations, not causal effects</strong>, and should be
+            interpreted as descriptive patterns rather than proof that building one extra charger
+            causes a fixed number of new EVs.
+          </li>
+        </ul>
+      </section>
+  
+      <div class="footer">
+        Data sources: Virginia EV registrations (2025); AFDC alternative fuel stations; ACS 2019–2023 income and population; US Census TIGER/Line counties.
+      </div>
+  
+    </main>
+  </body>
+  </html>
+  
+
+
